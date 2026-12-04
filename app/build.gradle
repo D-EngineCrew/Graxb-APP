@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dengine.graxb'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.dengine.graxb'
+        minSdk 29          // captura de audio interno requiere Android 10+
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            // Firmado con la llave debug para que el APK sea instalable directamente
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
