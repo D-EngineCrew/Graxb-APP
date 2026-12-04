@@ -75,7 +75,7 @@ class Recorder {
         cv.put(MediaStore.Video.Media.IS_PENDING, 1);
         uri = ctx.getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv);
         pfd = ctx.getContentResolver().openFileDescriptor(uri, "w");
-        muxer = new MediaMuxer(pfd.getFileDescriptor(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG4);
+        muxer = new MediaMuxer(pfd.getFileDescriptor(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
         baseUs = System.nanoTime() / 1000;
         return inSurface;
     }
